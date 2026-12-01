@@ -1,0 +1,156 @@
+/* ==========================================================================
+   Arknights Terminal — Design Tokens (derived from arknights.md)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('../fonts/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url('../fonts/barlow-latin-300-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fonts/barlow-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('../fonts/barlow-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../fonts/barlow-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('../fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Core Palette */
+  --ak-primary: #0098DC;
+  --ak-on-primary: #FEFEFE;
+  --ak-deep-blue: #0074A9;
+  --ak-currency-blue: #22BBFE;
+
+  --ak-brand-yellow: #FED800;
+  --ak-brand-yellow-light: #FFD704;
+  --ak-confirm-gold: #E8C400;
+  --ak-star: #FEDC01;
+
+  --ak-upgrade-orange: #FE7800;
+  --ak-upgrade-orange-deep: #FE6800;
+  --ak-danger-red: #EC3140;
+  --ak-danger-red-deep: #C82A36;
+  --ak-danger-void: #A40000;
+  --ak-accent-violet: #A67DFE;
+  --ak-accent-green: #7EA403;
+
+  /* Surface Ladder */
+  --ak-canvas: #000000;
+  --ak-elite-surface: #141516;
+  --ak-panel-deep: #1B1B1B;
+  --ak-surface-3: #202020;
+  --ak-surface-2: #242424;
+  --ak-surface-raised: #303030;
+  --ak-panel: #313131;
+  --ak-surface-4: #434343;
+  --ak-surface-5: #4B4B4B;
+  --ak-surface-6: #535353;
+  --ak-hairline: #555555;
+
+  /* Ink Ladder */
+  --ak-ink: #FEFEFE;
+  --ak-ink-pure: #FFFFFF;
+  --ak-ink-light-3: #F4F4F4;
+  --ak-ink-light-2: #E5E5E5;
+  --ak-ink-light-1: #D2D2D2;
+  --ak-ink-disabled: #898989;
+  --ak-ink-muted: #707070;
+  --ak-ink-soft: #626262;
+
+  /* Six-Step Rarity / Clearance Color Ramp */
+  --ak-rarity-1: #FEFEFE;
+  --ak-rarity-2: #DCE535;
+  --ak-rarity-3: #00B1FE;
+  --ak-rarity-4: #D4B9C1;
+  --ak-rarity-5: #FED879;
+  --ak-rarity-6: #FE7200;
+
+  /* Typography Stack */
+  --ak-font-display: 'Archivo Variable', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --ak-font-tech: 'Barlow', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --ak-font-sans: 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --ak-font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif;
+  --ak-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing Ladder (2px lattice, 5px control step, 10px screen step, 50px gutter) */
+  --ak-unit: 2px;
+  --ak-space-xxs: 5px;
+  --ak-space-xs: 10px;
+  --ak-space-sm: 20px;
+  --ak-space-md: 30px;
+  --ak-space-lg: 40px;
+  --ak-space-xl: 50px;
+  --ak-row-h: 30px;
+  --ak-ctrl-h: 50px;
+  --ak-gutter: 50px;
+  --ak-screen-max: 1280px;
+
+  /* Radii */
+  --ak-radius-none: 0px;
+  --ak-radius-xs: 3px;
+  --ak-radius-sm: 5px;
+  --ak-radius-md: 10px;
+  --ak-radius-lg: 12px;
+  --ak-radius-xl: 15px;
+  --ak-radius-xxl: 19px;
+  --ak-radius-full: 9999px;
+
+  /* Canvas Sorting Layers */
+  --ak-z-grid: 0;
+  --ak-z-base: 1;
+  --ak-z-header: 100;
+  --ak-z-progress: 110;
+  --ak-z-drawer: 180;
+  --ak-z-modal: 350;
+  --ak-z-toast: 380;
+}

@@ -1,0 +1,504 @@
+/* ==========================================================================
+   Arknights Terminal — Shell Layout, Top Command Bar (50px), Container (1280px / 50px Gutter), Footer
+   ========================================================================== */
+
+/* Top Persistent Command Bar (50px height spine) */
+.ak-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--ak-z-header);
+  width: 100%;
+  min-height: var(--ak-ctrl-h);
+  background: var(--ak-panel-deep);
+  border-bottom: 1px solid var(--ak-hairline);
+}
+
+body.admin-bar .ak-topbar {
+  top: 32px;
+}
+
+@media (max-width: 782px) {
+  body.admin-bar .ak-topbar {
+    top: 46px;
+  }
+}
+
+.ak-topbar-inner {
+  max-width: var(--ak-screen-max);
+  margin: 0 auto;
+  padding: 0 var(--ak-gutter);
+  min-height: var(--ak-ctrl-h);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--ak-space-sm);
+}
+
+.ak-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 5px 0;
+}
+
+.ak-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ak-ink);
+  min-height: 30px;
+}
+
+.ak-brand-mark {
+  width: 8px;
+  height: 24px;
+  background: var(--ak-primary);
+  flex-shrink: 0;
+}
+
+.ak-emblem-svg {
+  display: block;
+  flex-shrink: 0;
+  color: var(--ak-ink);
+}
+
+.ak-brand-title {
+  font-family: var(--ak-font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ak-ink);
+  white-space: nowrap;
+}
+
+.ak-brand-callsign {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  background: var(--ak-canvas);
+  border: 1px solid var(--ak-hairline);
+  border-radius: var(--ak-radius-xs);
+  color: var(--ak-currency-blue);
+  font-family: var(--ak-font-tech);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+/* Primary Navigation Tabs (50px tall, numbered tactical index, #898989 -> #FEFEFE selection step) */
+.ak-nav {
+  display: flex;
+  align-items: stretch;
+  margin-left: auto;
+}
+
+.ak-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  counter-reset: ak-nav;
+}
+
+.ak-nav-list > li {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  counter-increment: ak-nav;
+}
+
+.ak-nav-list > li > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--ak-ctrl-h);
+  padding: 0 14px;
+  background: transparent;
+  color: var(--ak-ink-disabled);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  position: relative;
+  border-top: 2px solid transparent;
+}
+
+.ak-nav-list > li > a::before {
+  content: counter(ak-nav, decimal-leading-zero);
+  font-family: var(--ak-font-tech);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--ak-ink-muted);
+}
+
+.ak-nav-list > li > a[data-state="selected"],
+.ak-nav-list > li.current-menu-item > a,
+.ak-nav-list > li.current_page_item > a {
+  background: var(--ak-canvas);
+  color: var(--ak-ink);
+  border-top-color: var(--ak-primary);
+}
+
+.ak-nav-list > li > a[data-state="selected"]::before,
+.ak-nav-list > li.current-menu-item > a::before,
+.ak-nav-list > li.current_page_item > a::before,
+.ak-nav-list > li > a:hover::before {
+  color: var(--ak-currency-blue);
+}
+
+.ak-nav-list > li > a:hover {
+  color: var(--ak-ink);
+}
+
+/* Font Awesome 4 Menu Icon alignment */
+.ak-nav-list a .fa,
+.ak-mobile-nav a .fa {
+  margin-right: 4px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* Sub-menu dropdown */
+.ak-nav-list li > ul.sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--ak-panel);
+  border: 1px solid var(--ak-hairline);
+  border-radius: 0 0 var(--ak-radius-sm) var(--ak-radius-sm);
+  z-index: 150;
+}
+
+.ak-nav-list li:hover > ul.sub-menu,
+.ak-nav-list li:focus-within > ul.sub-menu {
+  display: block;
+}
+
+.ak-nav-list ul.sub-menu li a {
+  display: block;
+  padding: 8px 14px;
+  font-size: 14px;
+  color: var(--ak-ink-light-2);
+}
+
+.ak-nav-list ul.sub-menu li a:hover {
+  background: var(--ak-primary);
+  color: var(--ak-on-primary);
+}
+
+/* Topbar Right Utility Cluster */
+.ak-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ak-search-trigger {
+  height: var(--ak-row-h);
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ak-canvas);
+  border: 1px solid var(--ak-hairline);
+  border-radius: var(--ak-radius-xs);
+  color: var(--ak-ink-light-1);
+  font-size: 13px;
+}
+
+.ak-search-trigger:hover {
+  border-color: var(--ak-primary);
+  color: var(--ak-ink);
+}
+
+.ak-hotkey-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--ak-radius-full);
+  background: var(--ak-panel);
+  color: var(--ak-star);
+  font-family: var(--ak-font-tech);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ak-admin-pill {
+  height: var(--ak-row-h);
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--ak-surface-2);
+  border: 1px solid var(--ak-hairline);
+  border-radius: var(--ak-radius-xs);
+  color: var(--ak-confirm-gold);
+  font-family: var(--ak-font-tech);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ak-mobile-menu-btn {
+  display: none;
+  width: 40px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  background: var(--ak-panel);
+  border: 1px solid var(--ak-hairline);
+  border-radius: var(--ak-radius-xs);
+  color: var(--ak-ink);
+}
+
+/* Reading Progress Bar — Brand Yellow (#FED800) docked on bottom edge of topbar */
+.ak-reading-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--ak-surface-4);
+  z-index: var(--ak-z-progress);
+  pointer-events: none;
+}
+
+.ak-reading-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ak-brand-yellow);
+  transition: width 80ms linear;
+}
+
+/* Mobile Drawer */
+.ak-mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ak-z-drawer);
+  background: rgba(0, 0, 0, 0.86);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ak-mobile-drawer-panel {
+  width: min(320px, 86vw);
+  height: 100%;
+  background: var(--ak-panel-deep);
+  border-left: 1px solid var(--ak-hairline);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.ak-mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ak-hairline);
+}
+
+.ak-mobile-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ak-mobile-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: var(--ak-panel);
+  border-radius: var(--ak-radius-xs);
+  color: var(--ak-ink);
+  font-size: 15px;
+}
+
+.ak-mobile-nav .current-menu-item > a {
+  background: var(--ak-primary);
+  color: var(--ak-on-primary);
+}
+
+.ak-mobile-search {
+  display: flex;
+  gap: 6px;
+}
+
+.ak-mobile-search input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  background: var(--ak-canvas);
+  border: 1px solid var(--ak-hairline);
+  border-radius: var(--ak-radius-xs);
+  color: var(--ak-ink);
+}
+
+/* Main Content Stage (1280px max width, 50px gutter -> 1180px safe area) */
+.ak-site-main {
+  position: relative;
+  z-index: var(--ak-z-base);
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--ak-screen-max);
+  margin: 0 auto;
+  padding: 30px var(--ak-gutter) 50px;
+}
+
+/* Footer Telemetry Bar */
+.ak-footer {
+  position: relative;
+  z-index: var(--ak-z-base);
+  margin-top: auto;
+  background: var(--ak-panel-deep);
+  border-top: 1px solid var(--ak-hairline);
+}
+
+.ak-footer-inner {
+  max-width: var(--ak-screen-max);
+  margin: 0 auto;
+  padding: 24px var(--ak-gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 30px;
+}
+
+.ak-footer-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ak-footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ak-ink-light-1);
+}
+
+.ak-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--ak-ink-disabled);
+}
+
+.ak-footer-links a {
+  color: var(--ak-ink-light-1);
+}
+
+.ak-footer-links a:hover {
+  color: var(--ak-currency-blue);
+}
+
+.ak-psb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ak-psb-link img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Back-to-top floating button */
+.ak-back-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: var(--ak-z-header);
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ak-panel);
+  border: 1px solid var(--ak-hairline);
+  border-radius: var(--ak-radius-xs);
+  color: var(--ak-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ak-back-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ak-back-top:hover {
+  background: var(--ak-primary);
+  border-color: var(--ak-primary);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .ak-topbar-inner,
+  .ak-site-main,
+  .ak-footer-inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .ak-nav {
+    display: none;
+  }
+
+  .ak-mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .ak-topbar-inner,
+  .ak-site-main,
+  .ak-footer-inner {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .ak-site-main {
+    padding-top: 20px;
+    padding-bottom: 40px;
+  }
+
+  .ak-brand-callsign {
+    display: none;
+  }
+
+  .ak-search-trigger .ak-search-label,
+  .ak-search-trigger .ak-hotkey-badge {
+    display: none;
+  }
+
+  .ak-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

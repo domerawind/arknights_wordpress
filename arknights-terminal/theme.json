@@ -1,0 +1,102 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "820px",
+      "wideSize": "1180px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "canvas", "color": "#000000", "name": "Canvas Black" },
+        { "slug": "panel", "color": "#313131", "name": "Panel Surface" },
+        { "slug": "panel-deep", "color": "#1B1B1B", "name": "Panel Deep" },
+        { "slug": "surface-2", "color": "#242424", "name": "Surface 2" },
+        { "slug": "surface-4", "color": "#434343", "name": "Surface 4" },
+        { "slug": "hairline", "color": "#555555", "name": "Hairline" },
+        { "slug": "ink", "color": "#FEFEFE", "name": "Ink" },
+        { "slug": "ink-light", "color": "#E5E5E5", "name": "Ink Light" },
+        { "slug": "ink-disabled", "color": "#898989", "name": "Ink Disabled" },
+        { "slug": "primary", "color": "#0098DC", "name": "Brand Blue" },
+        { "slug": "currency-blue", "color": "#22BBFE", "name": "Telemetry Blue" },
+        { "slug": "brand-yellow", "color": "#FED800", "name": "Brand Yellow" },
+        { "slug": "confirm-gold", "color": "#E8C400", "name": "Confirm Gold" },
+        { "slug": "upgrade-orange", "color": "#FE7800", "name": "Upgrade Orange" },
+        { "slug": "danger-red", "color": "#EC3140", "name": "Danger Red" },
+        { "slug": "accent-green", "color": "#7EA403", "name": "Accent Green" }
+      ]
+    },
+    "spacing": {
+      "spacingScale": {
+        "steps": 0
+      },
+      "spacingSizes": [
+        { "slug": "xxs", "size": "5px", "name": "5px Step" },
+        { "slug": "xs", "size": "10px", "name": "10px Step" },
+        { "slug": "sm", "size": "20px", "name": "20px Step" },
+        { "slug": "md", "size": "30px", "name": "30px Spine" },
+        { "slug": "lg", "size": "40px", "name": "40px Step" },
+        { "slug": "xl", "size": "50px", "name": "50px Gutter" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "cjk-sans",
+          "name": "Noto Sans SC",
+          "fontFamily": "'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        },
+        {
+          "slug": "cjk-serif",
+          "name": "Noto Serif SC",
+          "fontFamily": "'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif"
+        },
+        {
+          "slug": "display-latin",
+          "name": "Archivo Display",
+          "fontFamily": "'Archivo Variable', 'Archivo', sans-serif"
+        },
+        {
+          "slug": "tech-latin",
+          "name": "Barlow Tech",
+          "fontFamily": "'Barlow', sans-serif"
+        },
+        {
+          "slug": "mono",
+          "name": "JetBrains Mono",
+          "fontFamily": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#000000",
+      "text": "#FEFEFE"
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "#22BBFE"
+        }
+      },
+      "heading": {
+        "color": {
+          "text": "#FEFEFE"
+        }
+      },
+      "button": {
+        "color": {
+          "background": "#0098DC",
+          "text": "#FEFEFE"
+        },
+        "border": {
+          "radius": "5px"
+        }
+      }
+    }
+  }
+}

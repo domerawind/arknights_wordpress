@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Arknights Terminal — Third-Party Plugin Dark Overrides
+   Covers: Maika Gallery, EnlighterJS, WP Editor.md / Prism, #bbtalk, e-aplayer
+   ========================================================================== */
+
+/* 1. Maika Gallery ([fat_maika]) */
+.fat-maika-container {
+  color: var(--ak-ink);
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.fat-maika-container .fat-maika-category-filter {
+  margin-bottom: 20px;
+  padding: 12px;
+  background: var(--ak-panel-deep);
+  border: 1px solid var(--ak-hairline);
+  border-radius: var(--ak-radius-sm);
+}
+
+.fat-maika-container ul.fat-maika-category {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fat-maika-container ul.fat-maika-category li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 12px !important;
+  background: var(--ak-panel) !important;
+  border: 1px solid var(--ak-hairline) !important;
+  border-radius: var(--ak-radius-xs);
+  color: var(--ak-ink-light-2) !important;
+  font-size: 13px !important;
+  text-decoration: none !important;
+}
+
+.fat-maika-container ul.fat-maika-category li a.active,
+.fat-maika-container ul.fat-maika-category li a:hover {
+  background: var(--ak-primary) !important;
+  border-color: var(--ak-primary) !important;
+  color: var(--ak-on-primary) !important;
+}
+
+.fat-maika-container ul.sub-cat {
+  background: var(--ak-panel-deep) !important;
+  border: 1px solid var(--ak-hairline) !important;
+  padding: 8px !important;
+  margin-top: 6px;
+}
+
+.fat-maika-container .fat-maika-item-inner {
+  background: var(--ak-panel-deep);
+  border: 1px solid var(--ak-surface-4);
+}
+
+.fat-maika-container .fat-gallery-item.waiting-init {
+  opacity: 1 !important;
+}
+
+.fat-maika-container .fat-maika-paging-container.load-more a {
+  background: var(--ak-confirm-gold) !important;
+  color: var(--ak-canvas) !important;
+  border-radius: var(--ak-radius-sm);
+  font-weight: 600;
+}
+
+.fat-maika-container select.fat-maika-category-mobile {
+  background: var(--ak-panel);
+  color: var(--ak-ink);
+  border: 1px solid var(--ak-hairline);
+  padding: 8px 10px;
+  border-radius: var(--ak-radius-xs);
+}
+
+/* 2. EnlighterJS Code Blocks */
+.enlighter-default {
+  background: var(--ak-elite-surface) !important;
+  border: 1px solid var(--ak-hairline) !important;
+  border-radius: var(--ak-radius-xs) !important;
+  margin: 1.4em 0 !important;
+}
+
+.enlighter-default .enlighter-toolbar {
+  background: var(--ak-panel-deep) !important;
+  border-bottom: 1px solid var(--ak-surface-4) !important;
+}
+
+.enlighter-default .enlighter-btn {
+  background: var(--ak-panel) !important;
+  color: var(--ak-ink-light-2) !important;
+  border: 1px solid var(--ak-hairline) !important;
+}
+
+.enlighter-default .enlighter-code {
+  background: var(--ak-elite-surface) !important;
+  color: var(--ak-ink-light-2) !important;
+}
+
+.enlighter-default .enlighter > div {
+  background: transparent !important;
+}
+
+.enlighter-default .enlighter > div:hover {
+  background: var(--ak-surface-3) !important;
+}
+
+.enlighter-default .enlighter-text {
+  color: var(--ak-ink-light-3) !important;
+}
+
+/* 3. WP Editor.md / Prism / KaTeX */
+.ak-entry-content pre[class*="language-"],
+.ak-entry-content code[class*="language-"] {
+  background: var(--ak-elite-surface) !important;
+  color: var(--ak-ink-light-2) !important;
+  text-shadow: none !important;
+  border-color: var(--ak-hairline) !important;
+}
+
+.katex {
+  color: var(--ak-ink-light-3);
+}
+
+/* 4. #bbtalk (霜风哔哔 page) */
+#bbtalk .bb-item,
+#bbtalk .bb-card,
+#bbtalk li {
+  background: var(--ak-surface-2) !important;
+  border: 1px solid var(--ak-hairline) !important;
+  border-left: 4px solid var(--ak-primary) !important;
+  color: var(--ak-ink-light-2) !important;
+  border-radius: var(--ak-radius-sm) !important;
+  padding: 14px 18px !important;
+  margin-bottom: 12px !important;
+}
+
+#bbtalk time,
+#bbtalk .bb-time,
+#bbtalk .bb-date {
+  color: var(--ak-currency-blue) !important;
+  font-family: var(--ak-font-tech) !important;
+}
+
+/* 5. e-aplayer dark terminal override (if active as plugin) */
+.aplayer.aplayer-fixed {
+  background: var(--ak-panel-deep) !important;
+  border: 1px solid var(--ak-hairline) !important;
+  border-left: 4px solid var(--ak-primary) !important;
+  border-radius: 0 var(--ak-radius-sm) var(--ak-radius-sm) 0 !important;
+  box-shadow: none !important;
+  color: var(--ak-ink) !important;
+}
+
+.aplayer.aplayer-fixed .aplayer-body {
+  background: var(--ak-panel-deep) !important;
+}
+
+.aplayer .aplayer-info .aplayer-music .aplayer-title {
+  color: var(--ak-ink) !important;
+}
+
+.aplayer .aplayer-info .aplayer-music .aplayer-author,
+.aplayer .aplayer-info .aplayer-controller .aplayer-time {
+  color: var(--ak-ink-light-1) !important;
+}
+
+.aplayer .aplayer-list {
+  background: var(--ak-panel) !important;
+  border-color: var(--ak-hairline) !important;
+}
+
+.aplayer .aplayer-list ol li {
+  border-top-color: var(--ak-surface-4) !important;
+  color: var(--ak-ink-light-2) !important;
+}
+
+.aplayer .aplayer-list ol li:hover,
+.aplayer .aplayer-list ol li.aplayer-list-light {
+  background: var(--ak-surface-2) !important;
+}
+
+.aplayer .aplayer-miniswitcher {
+  background: var(--ak-primary) !important;
+  opacity: 1 !important;
+}
+
+.aplayer.aplayer-fixed.aplayer-narrow .aplayer-lrc {
+  display: none !important;
+}
+
+.aplayer.aplayer-fixed .aplayer-lrc {
+  background: rgba(27, 27, 27, 0.9);
+  border: 1px solid var(--ak-hairline);
+  border-radius: var(--ak-radius-xs);
+  padding: 2px 12px;
+  text-shadow: none !important;
+}
+
+.aplayer .aplayer-lrc p {
+  color: var(--ak-ink-light-1) !important;
+}
+
+.aplayer .aplayer-lrc p.aplayer-lrc-current {
+  color: var(--ak-currency-blue) !important;
+}

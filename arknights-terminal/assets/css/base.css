@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Arknights Terminal — Base Reset, Ground Grid, Typography & Accessibility
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--ak-canvas);
+  color: var(--ak-ink);
+  scroll-padding-top: 70px;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ak-canvas);
+  color: var(--ak-ink);
+  font-family: var(--ak-font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Subtle tactical reticle lattice with 50px crosshair markers (pointer-events disabled) */
+.ak-canvas-grid {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ak-z-grid);
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cpath d='M0.5 0V6M0 0.5H6' stroke='%23555555' stroke-opacity='0.34' stroke-width='1'/%3E%3C/svg%3E"),
+    linear-gradient(to right, rgba(85, 85, 85, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(85, 85, 85, 0.14) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.ak-canvas-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(0, 152, 220, 0.08) 0%, rgba(0, 0, 0, 0) 60%);
+  pointer-events: none;
+}
+
+/* Links & Keyboard Focus */
+a {
+  color: var(--ak-currency-blue);
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ak-primary);
+  outline-offset: 2px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Inline SVG mask icon */
+.ak-svg-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.ak-icon-xs {
+  width: 14px;
+  height: 14px;
+}
+
+.ak-icon-lg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Screen-reader & skip link */
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ak-skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 400;
+  height: 36px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--ak-confirm-gold);
+  color: var(--ak-canvas);
+  font-weight: 600;
+  border-radius: var(--ak-radius-xs);
+  transform: translateY(-200%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ak-skip-link:focus {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ak-panel-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ak-surface-4);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ak-primary);
+}
+
+/* Typography helpers */
+.ak-display {
+  font-family: var(--ak-font-display);
+  font-stretch: 118%;
+  letter-spacing: 0.04em;
+}
+
+.ak-tech {
+  font-family: var(--ak-font-tech);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+.ak-mono {
+  font-family: var(--ak-font-mono);
+}
+
+::selection {
+  background: var(--ak-primary);
+  color: var(--ak-on-primary);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Arknights tactical HUD utilities */
+.ak-hazard-strip {
+  height: 10px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(254, 254, 254, 0.14) 0 10px,
+    rgba(27, 27, 27, 0.92) 10px 20px
+  );
+  border-top: 1px solid rgba(254, 254, 254, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.9);
+}
+
+.ak-hazard-strip--warn {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(254, 216, 0, 0.72) 0 10px,
+    rgba(27, 27, 27, 0.96) 10px 20px
+  );
+}
+
+.ak-hazard-strip--danger {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(236, 49, 64, 0.85) 0 10px,
+    rgba(27, 27, 27, 0.96) 10px 20px
+  );
+}
+
+.ak-status-beacon {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6FD04B;
+  border: 1px solid rgba(254, 254, 254, 0.35);
+  flex-shrink: 0;
+}
+
+.ak-corner-brackets {
+  position: relative;
+}
+
+.ak-corner-brackets::before,
+.ak-corner-brackets::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ak-corner-brackets::before {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--ak-primary);
+  border-left: 2px solid var(--ak-primary);
+}
+
+.ak-corner-brackets::after {
+  right: 0;
+  bottom: 0;
+  border-right: 2px solid var(--ak-primary);
+  border-bottom: 2px solid var(--ak-primary);
+}
+
+.ak-watermark {
+  font-family: var(--ak-font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(254, 254, 254, 0.05);
+  pointer-events: none;
+  user-select: none;
+  line-height: 0.9;
+}
